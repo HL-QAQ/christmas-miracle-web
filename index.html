@@ -10,9 +10,9 @@
     />
     <meta name="robots" content="noindex" />
     <title>圣诞奇境 · Merry Christmas</title>
-    <script type="module" crossorigin src="./assets/index-CDaf_twc.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/three-BToVpa7B.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-XlwMTQ9Y.css">
+    <script type="module" crossorigin src="./assets/index-xLGyll1c.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-DlflpNoP.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-CyaR72uX.css">
   </head>
   <body>
     <canvas
@@ -49,6 +49,8 @@
         </div>
       </header>
 
+      <div id="toast" hidden aria-live="polite"></div>
+
       <section class="greeting" aria-label="节日祝福">
         <h1 lang="en"><span>Merry</span>Christmas</h1>
         <div class="flourish" aria-hidden="true">✦</div>
@@ -73,6 +75,19 @@
             <button type="button" data-view="gifts" aria-pressed="false">礼盒</button>
             <button type="button" data-view="cabin" aria-pressed="false">小屋</button>
             <button type="button" data-view="mailbox" aria-pressed="false">邮筒</button>
+            <span class="views-divider" aria-hidden="true"></span>
+            <button
+              id="autorotate"
+              type="button"
+              aria-label="开启自动旋转"
+              aria-pressed="false"
+              title="自动旋转"
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M20 12a8 8 0 1 1-2.35-5.65L20 8.5" />
+                <path d="M20 4v4.5h-4.5" />
+              </svg>
+            </button>
           </nav>
         </div>
 
@@ -83,12 +98,56 @@
         <span id="spot-badge"></span>
         <h2 id="spot-title"></h2>
         <p id="spot-body"></p>
+
+        <div id="gifts-picker" hidden>
+          <button type="button" class="gift-pill gift-pill--gold" data-pick-gift="gift-gold">
+            <span class="gift-dot" aria-hidden="true"></span>
+            <span>金色盲盒</span>
+          </button>
+          <button type="button" class="gift-pill gift-pill--red" data-pick-gift="gift-red">
+            <span class="gift-dot" aria-hidden="true"></span>
+            <span>红色好运签</span>
+          </button>
+          <button type="button" class="gift-pill gift-pill--green" data-pick-gift="gift-green">
+            <span class="gift-dot" aria-hidden="true"></span>
+            <span>绿色烟花</span>
+          </button>
+        </div>
+
+        <div id="gift-gold-panel" hidden>
+          <div class="gold-meta-row">
+            <span id="gold-remaining"></span>
+            <button id="gold-reset" type="button" class="link-btn" hidden>收起全部摆件</button>
+          </div>
+          <div id="gold-reveal" class="gold-reveal" hidden>
+            <div class="gold-reveal-head">
+              <strong id="gold-item-name"></strong>
+              <span id="gold-item-tag"></span>
+            </div>
+            <p id="gold-item-blurb"></p>
+          </div>
+        </div>
+
+        <div id="gift-red-panel" hidden>
+          <div class="fortune-ticket">
+            <div class="fortune-meta">
+              <span id="fortune-number"></span>
+              <span id="fortune-style"></span>
+              <span id="fortune-level"></span>
+            </div>
+            <h3 id="fortune-title"></h3>
+            <p id="fortune-verse"></p>
+            <p id="fortune-tip"></p>
+          </div>
+        </div>
+
         <div class="spot-actions">
           <button id="spot-action" type="button"></button>
+          <button id="spot-secondary" type="button" hidden></button>
           <button id="spot-close" type="button">返回全景</button>
         </div>
       </aside>
     </main>
-
+
   </body>
 </html>
