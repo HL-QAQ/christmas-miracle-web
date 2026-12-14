@@ -10,9 +10,9 @@
     />
     <meta name="robots" content="noindex" />
     <title>圣诞奇境 · Merry Christmas</title>
-    <script type="module" crossorigin src="./assets/index-xLGyll1c.js"></script>
+    <script type="module" crossorigin src="./assets/index-BOcwgPs0.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/three-DlflpNoP.js">
-    <link rel="stylesheet" crossorigin href="./assets/index-CyaR72uX.css">
+    <link rel="stylesheet" crossorigin href="./assets/index-CArbLFCw.css">
   </head>
   <body>
     <canvas
@@ -141,6 +141,70 @@
           </div>
         </div>
 
+        <div id="cabin-letter-panel" hidden>
+          <article class="letter-sheet">
+            <span class="letter-seal" aria-hidden="true">HL</span>
+            <p class="letter-salutation">见字如晤，展信冬安：</p>
+            <p class="letter-para">
+              愿这个漫天飞雪的夜晚，把一整年的奔波与疲惫都温柔接住；屋里有暖炉的微光，窗外有不熄的星辰，愿你始终被世界温柔相待。
+            </p>
+            <p class="letter-para">
+              祝你在这个冬天，心有微光，所盼皆有回响，岁岁常安，圣诞快乐。
+            </p>
+            <div class="letter-sign">
+              <span>—— HL</span>
+              <em lang="en">Merry Christmas</em>
+            </div>
+          </article>
+        </div>
+
+        <div id="mailbox-panel" hidden>
+          <div class="wish-meta-row">
+            <span id="wish-count-label"></span>
+            <button id="wish-toggle-book" type="button" class="link-btn" hidden>心愿簿</button>
+          </div>
+
+          <div id="wish-compose">
+            <textarea
+              id="wish-input"
+              maxlength="60"
+              rows="2"
+              placeholder="写下一句冬日心愿（仅保存在当前设备）…"
+            ></textarea>
+            <div id="wish-chips" class="wish-chips">
+              <button
+                type="button"
+                class="wish-chip"
+                data-wish-prompt="愿新的一年，所盼皆有回响"
+              >
+                所盼皆有回响
+              </button>
+              <button
+                type="button"
+                class="wish-chip"
+                data-wish-prompt="愿家人平安顺遂，冬日常暖"
+              >
+                平安顺遂常暖
+              </button>
+              <button
+                type="button"
+                class="wish-chip"
+                data-wish-prompt="愿微光常伴，岁岁胜意"
+              >
+                微光常伴岁岁
+              </button>
+            </div>
+            <div class="wish-counter"><span id="wish-char-count">0 / 60</span></div>
+          </div>
+
+          <div id="wish-book" hidden>
+            <ul id="wish-list" class="wish-list"></ul>
+            <div class="wish-book-foot">
+              <button id="wish-clear" type="button" class="link-btn">清空心愿簿</button>
+            </div>
+          </div>
+        </div>
+
         <div class="spot-actions">
           <button id="spot-action" type="button"></button>
           <button id="spot-secondary" type="button" hidden></button>
@@ -148,6 +212,6 @@
         </div>
       </aside>
     </main>
-
+
   </body>
 </html>
